@@ -258,6 +258,11 @@ The variable `LAB_THRIFT_HOST` sets it.
 6. Keep `macros/generate_schema_name.sql`.
    It keeps the custom schema name as it is (`skeleton_marts`, not `skeleton_skeleton_marts`).
 7. Keep `+file_format: iceberg` for all models and seeds.
+8. If you use [Claude Code](https://docs.claude.com/en/docs/claude-code), keep `CLAUDE.md`.
+   It contains the verified facts about the lab and the verification procedure.
+   Change the section "Context": write the purpose of your project
+   and your level of experience with dbt.
+   Check the paths in the section "Verified facts" (for example the Python path) for your host.
 
 ## Clean up
 
