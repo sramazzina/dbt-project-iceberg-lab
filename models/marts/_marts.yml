@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: orders_by_status
+    description: Number of orders and total amount for each order status.
+    columns:
+      - name: order_status
+        description: Status of the order. One row for each status.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_count
+        description: Number of orders with this status.
+        data_tests:
+          - not_null
+      - name: total_amount
+        description: Sum of the amounts of the orders with this status.
+
+  - name: fct_orders_incremental
+    description: >
+      Orders, loaded with the incremental strategy merge on order_id. Example of the
+      MERGE pattern on Iceberg.
+    columns:
+      - name: order_id
+        description: Primary key of the order. Merge key of the model.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: Status of the order.
+      - name: loaded_at
+        description: Time of the dbt run that wrote the row.

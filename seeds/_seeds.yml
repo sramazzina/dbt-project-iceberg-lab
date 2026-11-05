@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: sample_orders
+    description: Sample orders. Example data of the skeleton; no external source is necessary.
+    config:
+      column_types:
+        order_id: int
+        customer_id: int
+        order_date: date
+        status: string
+        amount: decimal(10,2)
+    columns:
+      - name: order_id
+        description: Primary key of the order.
+        data_tests:
+          - unique
+          - not_null

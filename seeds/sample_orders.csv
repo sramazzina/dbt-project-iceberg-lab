@@ -1,0 +1,11 @@
+order_id,customer_id,order_date,status,amount
+1,101,2026-01-05,completed,120.50
+2,102,2026-01-06,completed,75.00
+3,103,2026-01-07,shipped,210.25
+4,101,2026-01-08,pending,40.00
+5,104,2026-01-09,cancelled,99.99
+6,105,2026-01-10,completed,15.75
+7,102,2026-01-11,shipped,180.00
+8,106,2026-01-12,pending,62.40
+9,103,2026-01-13,completed,330.10
+10,107,2026-01-14,returned,55.00

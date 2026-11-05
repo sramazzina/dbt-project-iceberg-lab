@@ -1,0 +1,33 @@
+# Skeleton dbt project for the Iceberg lab (sramazzina/iceberg-platform-poc).
+# The target in profiles.yml selects the Iceberg catalog (nessie, polaris or rest).
+name: lab_dbt_skeleton
+version: "1.0.0"
+config-version: 2
+profile: lab
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+snapshot-paths: ["snapshots"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+models:
+  lab_dbt_skeleton:
+    # Mandatory: without it dbt-spark creates "USING parquet" tables, which the Iceberg
+    # catalogs reject.
+    +file_format: iceberg
+    # Tables, not views: Polaris does not delete the metadata file of a dropped view.
+    # Views work on nessie and rest.
+    +materialized: table
+    staging:
+      +schema: skeleton_staging
+    marts:
+      +schema: skeleton_marts
+
+seeds:
+  lab_dbt_skeleton:
+    +file_format: iceberg
+    +schema: skeleton_raw

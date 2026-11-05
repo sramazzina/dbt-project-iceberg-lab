@@ -1,0 +1,52 @@
+# Connection profile for the Spark Thrift Server of the Iceberg lab.
+# No secret: the Thrift Server has no authentication (NOSASL) and listens on 127.0.0.1 only.
+# One output per Iceberg catalog. Select it with --target (default: nessie).
+#
+# - auth: NOSASL is mandatory. Without it PyHive needs thrift_sasl (not installed).
+# - The key "set:hiveconf:spark.sql.defaultCatalog" sets the Spark default catalog of the
+#   Thrift session. The key without the "set:hiveconf:" prefix is ignored.
+# - LAB_THRIFT_HOST: "localhost" on the host, "spark-thrift" inside the lab containers.
+lab:
+  target: nessie
+  outputs:
+    nessie:
+      type: spark
+      method: thrift
+      host: "{{ env_var('LAB_THRIFT_HOST', 'localhost') }}"
+      port: 10000
+      user: spark
+      auth: NOSASL
+      schema: skeleton
+      threads: 4
+      connect_retries: 3
+      connect_timeout: 10
+      server_side_parameters:
+        "set:hiveconf:spark.sql.defaultCatalog": nessie
+    polaris:
+      type: spark
+      method: thrift
+      host: "{{ env_var('LAB_THRIFT_HOST', 'localhost') }}"
+      port: 10000
+      user: spark
+      auth: NOSASL
+      schema: skeleton
+      threads: 4
+      connect_retries: 3
+      connect_timeout: 10
+      server_side_parameters:
+        "set:hiveconf:spark.sql.defaultCatalog": polaris
+    rest:
+      type: spark
+      method: thrift
+      host: "{{ env_var('LAB_THRIFT_HOST', 'localhost') }}"
+      port: 10000
+      user: spark
+      auth: NOSASL
+      schema: skeleton
+      # One thread: the SQLite backend of rest-fixture fails with SQLITE_BUSY under
+      # concurrent commits.
+      threads: 1
+      connect_retries: 3
+      connect_timeout: 10
+      server_side_parameters:
+        "set:hiveconf:spark.sql.defaultCatalog": rest
