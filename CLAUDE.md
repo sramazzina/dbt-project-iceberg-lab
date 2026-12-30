@@ -1,23 +1,19 @@
 # CLAUDE.md
 
-Project-specific instructions. They add to the global CLAUDE.md and override it where stated.
-
 ## Context
 
-- dbt skeleton project for the Iceberg lab `../iceberg-platform-poc`
-  (GitHub `sramazzina/iceberg-platform-poc`). The user reuses it as a template for dbt exercises.
+- dbt skeleton project for the Iceberg lab `../iceberg-platform-lab`
+  (GitHub `sramazzina/iceberg-platform-lab`). The user reuses it as a template for dbt exercises.
 - The user is learning dbt. Explain dbt concepts (ref, materializations, incremental,
   tests, Jinja, targets) briefly when they come up. The infrastructure side (Spark, Iceberg,
   Docker, S3) is known: no need to explain it.
 - `README.md` is the user guide. Keep it in sync with every change to the setup, in the same
   style (ASD-STE100: short sentences, one action per step, one command per code block).
 
-## Overrides of the global CLAUDE.md
+## Workflow
 
-- No Maven, no CI: "tests" means dbt data tests, and verification means a live `dbt build`
-  against the lab (see Verification). Every new model needs a YAML entry with a description
+- Tests are dbt data tests. Every new model needs a YAML entry with a description
   and at least `unique` / `not_null` on its key.
-- The CI-cost rules do not apply (no GitHub Actions workflow in this repository).
 - Branches, PRs and GitHub issues: only for changes to the skeleton itself (configuration,
   profiles, macros, the example, README, requirements). dbt exercises in a project copied
   from the skeleton go directly to `main`, without issue, branch or PR.
@@ -30,7 +26,7 @@ Project-specific instructions. They add to the global CLAUDE.md and override it 
 - Do not create files in the lab repository. `scenarios/` is not git-ignored there.
   To test dbt inside the `spark` container, `docker cp` the project into `/tmp` of the
   container, and remove it after the test.
-- Run `docker compose` commands from `../iceberg-platform-poc`. Use `exec -T ... </dev/null`
+- Run `docker compose` commands from `../iceberg-platform-lab`. Use `exec -T ... </dev/null`
   for non-interactive commands (beeline waits for input otherwise).
 
 ## Verified facts (do not re-discover)

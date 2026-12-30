@@ -1,4 +1,4 @@
-# Skeleton dbt project for the Iceberg lab (sramazzina/iceberg-platform-poc).
+# Skeleton dbt project for the Iceberg lab (sramazzina/iceberg-platform-lab).
 # The target in profiles.yml selects the Iceberg catalog (nessie, polaris or rest).
 name: lab_dbt_skeleton
 version: "1.0.0"
