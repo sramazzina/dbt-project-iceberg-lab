@@ -3,7 +3,7 @@
 ## Purpose
 
 This project is a skeleton dbt project for the Iceberg lab
-[sramazzina/iceberg-platform-poc](https://github.com/sramazzina/iceberg-platform-poc).
+[sramazzina/iceberg-platform-lab](https://github.com/sramazzina/iceberg-platform-lab).
 Use it as a template for dbt exercises.
 The name of the dbt project (in `dbt_project.yml`) is `lab_dbt_skeleton`.
 Change it when you start a new exercise.
